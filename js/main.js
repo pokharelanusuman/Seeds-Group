@@ -61,7 +61,8 @@ if (nav && navList) {
   });
 }
 
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const prefersReducedMotion = typeof window.matchMedia === "function"
+  && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (!prefersReducedMotion && "IntersectionObserver" in window) {
   const revealTargets = document.querySelectorAll(
@@ -85,8 +86,8 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
 const contactForm = document.querySelector("#contact-form");
 
 if (contactForm) {
-  const status = document.querySelector("#form-status");
-  const projectTypeSelect = document.querySelector("#project-type");
+  const status = contactForm.querySelector("#form-status");
+  const projectTypeSelect = contactForm.querySelector("#project-type");
   const projectTypesByService = {
     "web-development": "Custom Web Application",
     "enterprise-software": "Enterprise Software",
@@ -95,9 +96,15 @@ if (contactForm) {
     ecommerce: "E-Commerce or Digital Platform",
     consulting: "Consulting or Maintenance"
   };
-  const requestedService = new URLSearchParams(window.location.search).get("service");
+  const requestedService = typeof URLSearchParams === "function"
+    ? new URLSearchParams(window.location.search).get("service")
+    : "";
 
-  if (projectTypeSelect && requestedService && Object.hasOwn(projectTypesByService, requestedService)) {
+  if (
+    projectTypeSelect &&
+    requestedService &&
+    Object.prototype.hasOwnProperty.call(projectTypesByService, requestedService)
+  ) {
     projectTypeSelect.value = projectTypesByService[requestedService];
   }
 
@@ -164,8 +171,11 @@ if (contactForm) {
     : submitButton?.textContent;
   let isSubmitting = false;
 
+  console.info("[contact-form] Apps Script submit handler attached.");
+
   contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    console.info("[contact-form] Submit event intercepted.");
     if (isSubmitting) return;
 
     const isValid = fields.map(validateField).every(Boolean);
@@ -195,6 +205,7 @@ if (contactForm) {
     };
     const endpoint = "https://script.google.com/macros/s/AKfycbzbeCW6L2NDRylOszCDfg1dgViGzOANTChrMKtHi6NreNC28njGYuo8UwkmzUVeNSV57w/exec";
 
+    console.info("[contact-form] Sending inquiry to Apps Script Web App.", endpoint);
     isSubmitting = true;
     if (submitButton) {
       submitButton.disabled = true;
