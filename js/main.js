@@ -101,50 +101,51 @@ if (contactForm) {
     projectTypeSelect.value = projectTypesByService[requestedService];
   }
 
+  const createField = (input, error, validate) => input ? { input, error, validate } : null;
   const fields = [
-    {
-      input: document.querySelector("#name"),
-      error: document.querySelector("#name-error"),
-      validate: (value) => value.trim() ? "" : "Please enter your name."
-    },
-    {
-      input: document.querySelector("#email"),
-      error: document.querySelector("#email-error"),
-      validate: (value) => {
+    createField(
+      contactForm.querySelector("#name, [name='name']"),
+      contactForm.querySelector("#name-error"),
+      (value) => value.trim() ? "" : "Please enter your name."
+    ),
+    createField(
+      contactForm.querySelector("#email, [name='email']"),
+      contactForm.querySelector("#email-error"),
+      (value) => {
         if (!value.trim()) return "Please enter your email address.";
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
           ? ""
           : "Please enter a valid email address.";
       }
-    },
-    {
-      input: document.querySelector("#phone"),
-      error: document.querySelector("#phone-error"),
-      validate: (value) => {
+    ),
+    createField(
+      contactForm.querySelector("#phone, [name='phone']"),
+      contactForm.querySelector("#phone-error"),
+      (value) => {
         if (!value.trim()) return "";
         return /^[+\d][\d\s()-]{6,}$/.test(value)
           ? ""
           : "Please enter a valid phone number.";
       }
-    },
-    {
-      input: document.querySelector("#project-type"),
-      error: document.querySelector("#project-type-error"),
-      validate: (value) => value ? "" : "Please select a project type."
-    },
-    {
-      input: document.querySelector("#message"),
-      error: document.querySelector("#message-error"),
-      validate: (value) => value.trim() ? "" : "Please describe your project."
-    }
-  ];
+    ),
+    createField(
+      contactForm.querySelector("#project-type, #service, [name='service'], [name='projectType']"),
+      contactForm.querySelector("#project-type-error, #service-error"),
+      (value) => value ? "" : "Please select a project type."
+    ),
+    createField(
+      contactForm.querySelector("#message, [name='message']"),
+      contactForm.querySelector("#message-error"),
+      (value) => value.trim() ? "" : "Please describe your project."
+    )
+  ].filter(Boolean);
 
   const validateField = (field) => {
     const errorMessage = field.validate(field.input.value);
-    field.error.textContent = errorMessage;
+    if (field.error) field.error.textContent = errorMessage;
     field.input.setAttribute("aria-invalid", errorMessage ? "true" : "false");
 
-    if (errorMessage) {
+    if (errorMessage && field.error) {
       field.input.setAttribute("aria-describedby", field.error.id);
     } else {
       field.input.removeAttribute("aria-describedby");
@@ -157,33 +158,78 @@ if (contactForm) {
     field.input.addEventListener("blur", () => validateField(field));
   });
 
-  contactForm.addEventListener("submit", (event) => {
+  const submitButton = contactForm.querySelector('button[type="submit"], input[type="submit"]');
+  const originalSubmitLabel = submitButton?.tagName === "INPUT"
+    ? submitButton.value
+    : submitButton?.textContent;
+  let isSubmitting = false;
+
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
 
     const isValid = fields.map(validateField).every(Boolean);
     if (!isValid) {
-      status.textContent = "Please correct the highlighted fields.";
+      if (status) status.textContent = "Please correct the highlighted fields.";
       const firstInvalid = fields.find((field) =>
         field.input.getAttribute("aria-invalid") === "true"
       );
-      firstInvalid.input.focus();
+      firstInvalid?.input.focus();
       return;
     }
 
-    const formData = new FormData(contactForm);
-    const name = formData.get("name").trim();
-    const email = formData.get("email").trim();
-    const phone = formData.get("phone").trim() || "Not provided";
-    const projectType = formData.get("projectType");
-    const message = formData.get("message").trim();
+    const submittedFields = new FormData(contactForm);
+    const getValue = (...names) => {
+      for (const fieldName of names) {
+        const value = submittedFields.get(fieldName);
+        if (value !== null && String(value).trim()) return String(value).trim();
+      }
+      return "";
+    };
+    const payload = {
+      name: getValue("name"),
+      email: getValue("email"),
+      phone: getValue("phone"),
+      service: getValue("service", "projectType"),
+      message: getValue("message")
+    };
+    const endpoint = "https://script.google.com/macros/s/AKfycbzbeCW6L2NDRylOszCDfg1dgViGzOANTChrMKtHi6NreNC28njGYuo8UwkmzUVeNSV57w/exec";
 
-    const subject = encodeURIComponent(`Project enquiry: ${projectType}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nProject Type: ${projectType}\n\nProject Details:\n${message}`
-    );
+    isSubmitting = true;
+    if (submitButton) {
+      submitButton.disabled = true;
+      if (submitButton.tagName === "INPUT") submitButton.value = "Sending...";
+      else submitButton.textContent = "Sending...";
+    }
+    if (status) status.textContent = "Sending...";
 
-    status.textContent =
-      "Opening your email application. If it does not open, contact us directly at +977 986-1534925.";
-    window.location.href = `mailto:info@seedsgroup.com.np?subject=${subject}&body=${body}`;
+    try {
+      await fetch(endpoint, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+
+      contactForm.reset();
+      fields.forEach((field) => {
+        field.input.removeAttribute("aria-invalid");
+        field.input.removeAttribute("aria-describedby");
+        if (field.error) field.error.textContent = "";
+      });
+      if (status) status.textContent = "Thank you. Your inquiry has been submitted successfully.";
+    } catch {
+      if (status) {
+        status.textContent =
+          "We could not submit your inquiry. Please try again or contact us directly at +977 986-1534925.";
+      }
+    } finally {
+      isSubmitting = false;
+      if (submitButton) {
+        submitButton.disabled = false;
+        if (submitButton.tagName === "INPUT") submitButton.value = originalSubmitLabel;
+        else submitButton.textContent = originalSubmitLabel;
+      }
+    }
   });
 }
