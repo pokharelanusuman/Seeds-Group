@@ -1,5 +1,5 @@
 kind: wasmer.io/App.v0
 name: seeds-group
-package: .
+package: smechailes/seeds-group
 redirect:
   force_https: true
