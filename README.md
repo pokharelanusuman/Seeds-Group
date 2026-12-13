@@ -1,2 +1,2 @@
 # Seeds-Group
-Software Company Website
+Seeds Group Private Limited is a Kathmandu-based software company specializing in custom web application development, scalable digital platforms, enterprise software solutions, and reliable web hosting for startups and businesses across Nepal. Located in Jadibuti, Kathmandu, our engineering team builds tailored web portals, e-commerce systems, and business automation tools designed for long-term growth
