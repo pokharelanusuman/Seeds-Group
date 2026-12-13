@@ -1,0 +1,11 @@
+[package]
+name = "seedsgroup/website"
+version = "0.1.0"
+description = "Static website for Seeds Group Private Limited"
+entrypoint = "wasmer/static-web-server"
+
+[dependencies]
+"wasmer/static-web-server" = "1"
+
+[fs]
+"/public" = "./"

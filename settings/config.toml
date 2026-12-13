@@ -1,0 +1,9 @@
+[general]
+host = "::"
+port = 8080
+root = "/public"
+log-level = "error"
+compression = true
+compression-static = true
+page404 = "./404.html"
+redirect-trailing-slash = true
