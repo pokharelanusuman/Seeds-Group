@@ -1,5 +1,5 @@
 kind: wasmer.io/App.v0
 name: seeds-group
-package: smechailes/seeds-group
-redirect:
-  force_https: true
+owner: smechailes
+package: .
+app_id: da_2yGI9trU9VWz

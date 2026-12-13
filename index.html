@@ -75,20 +75,28 @@
     <link rel="stylesheet" href="/css/styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header>
       <nav aria-label="Primary navigation">
         <a href="/" aria-label="Seeds Group Private Limited home">Seeds Group</a>
         <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#portfolio">Portfolio / Solutions</a></li>
-          <li><a href="#why-choose-us">Why Choose Us</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="/">Home</a></li>
+          <li class="nav-dropdown">
+            <a href="/services/">Services</a>
+            <ul class="nav-submenu" aria-label="Services">
+              <li><a href="/services/web-development/">Web &amp; Mobile Development</a></li>
+              <li><a href="/services/enterprise-software/">Enterprise Software</a></li>
+              <li><a href="/services/cloud-hosting-seo/">Cloud Hosting &amp; SEO</a></li>
+            </ul>
+          </li>
+          <li><a href="/products/">Products</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
     </header>
 
-    <main>
+    <main id="main-content">
       <section id="hero" aria-labelledby="hero-title">
         <p>Software engineering for Nepal and the world</p>
         <h1 id="hero-title">Custom software and web application development in Kathmandu</h1>
@@ -99,8 +107,8 @@
           around real business needs.
         </p>
         <div>
-          <a href="#contact">Start a Project</a>
-          <a href="#services">Explore Services</a>
+          <a href="/contact/">Start a Project</a>
+          <a href="/services/">Explore Services</a>
         </div>
       </section>
 
@@ -111,7 +119,7 @@
         </p>
 
         <article>
-          <h3>Custom Web Application Development</h3>
+          <h3><a href="/services/web-development/">Custom Web Application Development</a></h3>
           <p>
             Design and build reliable web applications tailored to your workflows,
             customers, and growth plans, from customer portals and dashboards to
@@ -120,7 +128,7 @@
         </article>
 
         <article>
-          <h3>Enterprise Software &amp; Business Automation</h3>
+          <h3><a href="/services/enterprise-software/">Enterprise Software &amp; Business Automation</a></h3>
           <p>
             Replace repetitive processes and disconnected tools with enterprise software,
             internal systems, and automated workflows that improve visibility and efficiency.
@@ -128,7 +136,7 @@
         </article>
 
         <article>
-          <h3>E-Commerce &amp; Digital Platforms</h3>
+          <h3><a href="/products/">E-Commerce &amp; Digital Platforms</a></h3>
           <p>
             Create maintainable online stores and digital platforms with intuitive experiences,
             secure integrations, responsive interfaces, and room to expand.
@@ -136,7 +144,7 @@
         </article>
 
         <article>
-          <h3>Web Hosting, Cloud Deployment &amp; Technical SEO</h3>
+          <h3><a href="/services/cloud-hosting-seo/">Web Hosting, Cloud Deployment &amp; Technical SEO</a></h3>
           <p>
             Launch and operate faster websites and applications with thoughtful hosting,
             cloud deployment, performance optimization, accessibility, and technical SEO foundations.
@@ -144,7 +152,7 @@
         </article>
 
         <article>
-          <h3>IT Consulting &amp; Ongoing System Maintenance</h3>
+          <h3><a href="/contact/">IT Consulting &amp; Ongoing System Maintenance</a></h3>
           <p>
             Get practical technology guidance, system reviews, implementation support,
             monitoring, updates, and ongoing maintenance to keep your software dependable.
@@ -152,22 +160,59 @@
         </article>
       </section>
 
-      <section id="portfolio" aria-label="Portfolio and Solutions"></section>
-      <section id="why-choose-us" aria-label="Why Choose Us"></section>
+      <section class="content-section" aria-labelledby="products-title">
+        <h2 id="products-title">Digital platforms for entrepreneurs</h2>
+        <p>Start from a configurable business portal or e-commerce foundation, or work with our team on a custom SaaS product or automation solution.</p>
+        <div class="link-grid">
+          <article class="link-card">
+            <h3>Business portals</h3>
+            <p>Bring customer, partner or staff workflows into a purpose-built online space.</p>
+            <a href="/products/">Explore platform options</a>
+          </article>
+          <article class="link-card">
+            <h3>E-commerce foundations</h3>
+            <p>Plan a responsive online storefront with catalogue, checkout and order workflows.</p>
+            <a href="/products/">Explore platform options</a>
+          </article>
+          <article class="link-card">
+            <h3>Custom SaaS &amp; automation</h3>
+            <p>Shape a distinct product or repetitive process into a focused software solution.</p>
+            <a href="/products/">Explore platform options</a>
+          </article>
+        </div>
+        <p><a href="/contact/?service=product-platform">Ask about a walkthrough</a></p>
+      </section>
+
+      <section class="content-section" aria-labelledby="local-trust-title">
+        <h2 id="local-trust-title">Engineering in Kathmandu, Nepal</h2>
+        <div class="trust-grid">
+          <article class="trust-card">
+            <h3>Jadibuti, Kathmandu</h3>
+            <p>Our engineering team is based in Jadibuti and works with organizations across Nepal and beyond.</p>
+          </article>
+          <article class="trust-card">
+            <h3>Established in 2018</h3>
+            <p>Seeds Group Private Limited has been building practical software and digital solutions since 2018.</p>
+          </article>
+          <article class="trust-card">
+            <h3>Talk with our team</h3>
+            <p><a href="tel:+9779861534925">+977 986-1534925</a> · Sunday–Friday, 10:00–17:00</p>
+          </article>
+        </div>
+      </section>
 
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About Seeds Group Private Limited</h2>
         <p>
-          Established in 2018, Seeds Group Private Limited is an engineering-led
-          software company based in Jadibuti, Kathmandu. We work closely with
-          organizations to understand their goals, shape practical solutions,
-          and deliver software that is clear to use and straightforward to maintain.
+          Founded on March 4, 2018, Seeds Group Private Limited is an engineering-led
+          software company based in Jadibuti, Kathmandu. Our mission is to help
+          entrepreneurs turn practical ideas into useful digital platforms and software.
         </p>
         <p>
-          Our team supports Nepali businesses and international clients with scalable
-          web applications, enterprise systems, digital platforms, and dependable
-          technical guidance.
+          We focus on clear requirements, thoughtful engineering and software that is
+          straightforward to use and maintain.
         </p>
+        <p><a href="/about/">Learn about our story and engineering standards</a></p>
       </section>
 
       <section id="contact" aria-labelledby="contact-title">
@@ -178,8 +223,7 @@
           <h3>Contact Details</h3>
           <address>
             Seeds Group Private Limited<br>
-            Jadibuti, Kathmandu 44600<br>
-            Bagmati Province, Nepal
+            Jadibuti, Kathmandu 44600, Nepal
           </address>
           <p><a href="tel:+9779861534925">+977 986-1534925</a></p>
           <p>Sunday–Friday, 10:00–17:00</p>
@@ -238,7 +282,7 @@
     <footer>
       <address>
         Seeds Group Private Limited<br>
-        Jadibuti, Kathmandu 44600<br>
+        Jadibuti, Kathmandu 44600, Nepal<br>
         +977 986-1534925
       </address>
     </footer>

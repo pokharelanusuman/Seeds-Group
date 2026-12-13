@@ -1,6 +1,4 @@
 [package]
-name = "smechailes/seeds-group"
-version = "0.1.0"
 description = "Static website for Seeds Group Private Limited"
 
 [dependencies]

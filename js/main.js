@@ -1,9 +1,25 @@
 "use strict";
 
 const nav = document.querySelector("header nav");
-const navList = nav?.querySelector("ul");
+const navList = nav?.querySelector(":scope > ul");
 
 if (nav && navList) {
+  const normalizePath = (path) => path === "/" ? path : path.replace(/\/+$/, "");
+  const currentPath = normalizePath(window.location.pathname);
+  const navLinks = [...navList.querySelectorAll("a[href]")];
+
+  navLinks.forEach((link) => {
+    const linkPath = normalizePath(new URL(link.href, window.location.origin).pathname);
+    const isCurrent = linkPath === currentPath;
+    const isServiceAncestor = linkPath === "/services" && currentPath.startsWith("/services/");
+
+    link.classList.toggle("active", isCurrent);
+    if (isCurrent) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+
+    if (isServiceAncestor) link.closest(".nav-dropdown")?.classList.add("is-active");
+  });
+
   const navToggle = document.createElement("button");
   navToggle.className = "nav-toggle";
   navToggle.type = "button";
@@ -14,6 +30,7 @@ if (nav && navList) {
 
   navList.id = "primary-navigation";
   nav.insertBefore(navToggle, navList);
+  nav.classList.add("has-nav-toggle");
 
   const closeMenu = () => {
     navToggle.setAttribute("aria-expanded", "false");
@@ -65,34 +82,24 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
   revealTargets.forEach((target) => revealObserver.observe(target));
 }
 
-const navLinks = [...document.querySelectorAll('nav a[href^="#"]')];
-const observedSections = navLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
-
-if ("IntersectionObserver" in window) {
-  const activeNavObserver = new IntersectionObserver((entries) => {
-    const visibleEntry = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-    if (!visibleEntry) return;
-
-    navLinks.forEach((link) => {
-      const isActive = link.getAttribute("href") === `#${visibleEntry.target.id}`;
-      link.classList.toggle("active", isActive);
-      if (isActive) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-  }, { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.25, 0.5] });
-
-  observedSections.forEach((section) => activeNavObserver.observe(section));
-}
-
 const contactForm = document.querySelector("#contact-form");
 
 if (contactForm) {
   const status = document.querySelector("#form-status");
+  const projectTypeSelect = document.querySelector("#project-type");
+  const projectTypesByService = {
+    "web-development": "Custom Web Application",
+    "enterprise-software": "Enterprise Software",
+    "cloud-hosting-seo": "Hosting or Technical SEO",
+    "product-platform": "E-Commerce or Digital Platform",
+    ecommerce: "E-Commerce or Digital Platform",
+    consulting: "Consulting or Maintenance"
+  };
+  const requestedService = new URLSearchParams(window.location.search).get("service");
+
+  if (projectTypeSelect && requestedService && Object.hasOwn(projectTypesByService, requestedService)) {
+    projectTypeSelect.value = projectTypesByService[requestedService];
+  }
 
   const fields = [
     {
